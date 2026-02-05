@@ -2,6 +2,7 @@ import java.util.*;
 
 public class Game2048{
 
+    // Test
     // Board size
     static final int SIZE = 4;
 
