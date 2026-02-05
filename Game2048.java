@@ -27,13 +27,17 @@ public class Game2048{
             System.out.print("Move (W/A/S/D): ");
             char move = sc.next().toUpperCase().charAt(0);
 
+            if (!canMove(move)){
+                System.out.println("Move not possible. Try a different direction.");
+                continue;
+            }
+
             // decide which move to make
             switch(move) {
                 case 'W': moveUp(); break;
                 case 'S': moveDown(); break;
                 case 'A': moveLeft(); break;
                 case 'D': moveRight(); break;
-                default: continue;
             }
 
             // Adds a new tile (value of 2) after each move
@@ -142,6 +146,31 @@ public class Game2048{
         }
         
         System.out.println();
+    }
+
+    // prevents user from moving in a direction when there are no empty tiles available in that direction
+    static boolean canMove(char dir) {
+        int[][] copy = new int[SIZE][SIZE];
+        for (int r = 0; r < SIZE; r++)
+            copy[r] = grid[r].clone();
+
+        switch(dir) {
+            case 'W': moveUp(); break;
+            case 'S': moveDown(); break;
+            case 'A': moveLeft(); break;
+            case 'D': moveRight(); break;
+            default: return false;
+        }
+
+        for (int r = 0; r < SIZE; r++)
+            for (int c = 0; c < SIZE; c++)
+                if (copy[r][c] != grid[r][c]) {
+                    grid = copy;
+                    return true;
+                }
+
+        grid = copy;
+        return false;
     }
 
 }
